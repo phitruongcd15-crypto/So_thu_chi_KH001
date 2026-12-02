@@ -1654,7 +1654,7 @@ function goalForm() {
 }
 
 /* ---------- thông báo đẩy (Web Push) ---------- */
-const PUSH_DEF = 'https:' + '/' + '/royal-feather-bc67.phitruongcd15.workers.dev';
+const PUSH_DEF = 'https:' + '/' + '/so-thu-chi-kh001-push.phitruongcd15.workers.dev';
 const pushUrl = () => String(S.cfg.push || PUSH_DEF || '').replace(/\/+$/, '');
 const swOK = () => 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/googleusercontent|script\.google/.test(location.host);
 const pushOK = () => swOK() && 'PushManager' in window && 'Notification' in window;
