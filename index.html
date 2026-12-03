@@ -268,7 +268,10 @@ const S = {
   rp: { type: 'month', anchor: todayStr(), from: '', to: '' }, sync: 'idle', syncMsg: ''
 };
 S.data = fixData(S.data);
-if (!S.cfg.url && AUTO_URL) S.cfg.url = AUTO_URL;
+const DEF_URL = 'https:' + '/' + '/script.google.com/macros/s/AKfycbxcnsVaPdfQ7WMXH2VZ3LzfN23TsGo4tKO8t-Sqh8XDtHc95qrrbvtSqv_uTRdAYdGl8g/exec', DEF_KEY = 'ee775b9a4fa24907';
+if (!S.cfg.url) S.cfg.url = AUTO_URL || DEF_URL;
+if (!S.cfg.key) S.cfg.key = DEF_KEY;
+save('sc_cfg', S.cfg);
 (function () { /* link cài nhanh: #url=...&key=... */
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('url') || h.get('key')) {
@@ -1361,7 +1364,7 @@ function settingsSheet(first) {
     } else if (el.id === 's_out') {
       if (S.queue.length && !await ask(`Còn ${S.queue.length} thay đổi chưa đồng bộ sẽ bị mất. Tiếp tục?`, 'Ngắt kết nối')) return;
       ['sc_cfg', 'sc_data', 'sc_queue'].forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
-      S.cfg = { url: AUTO_URL, key: '' }; S.data = fixData(); S.queue = [];
+      S.cfg = { url: DEF_URL, key: DEF_KEY }; S.data = fixData(); S.queue = [];
       render(); settingsSheet(true);
     }
   };

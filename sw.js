@@ -1,5 +1,5 @@
 // Service worker: ưu tiên mạng, mất mạng thì dùng bản đã lưu (mở app offline được)
-const V = 'sothuchi-v2';
+const V = 'sothuchi-kh001-v3';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
